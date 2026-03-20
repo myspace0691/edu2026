@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2022 개정 통합교과 마스터 클래스</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; scroll-behavior: smooth; padding-top: 64px; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        /* Tab Styles */
+        .tab-btn.active {
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            transform: scale(1.05);
+        }
+        .tab-btn.active-blue { color: #2563eb; border-bottom: 4px solid #2563eb; }
+        .tab-btn.active-emerald { color: #059669; border-bottom: 4px solid #059669; }
+        .tab-btn.active-pink { color: #db2777; border-bottom: 4px solid #db2777; }
+
+        /* Modal Styles */
+        #infographic-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .modal-content {
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        .image-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #f1f5f9;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: center;
+        }
+        .infographic-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <a href="../index.html" class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold transition">
+                <i class="fas fa-home"></i> 홈
+            </a>
+            <span class="h-6 w-px bg-slate-300 mx-2"></span>
+            <span class="font-bold text-indigo-700 hidden sm:inline">2022 통합교과 가이드</span>
+        </div>
+        <div class="text-xs text-slate-400 font-medium">
+            초등 1~2학년군 교육과정
+        </div>
+    </nav>
+
+    <!-- Modal for Infographic -->
+    <div id="infographic-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-50 bg-white/90 hover:bg-white text-slate-800 w-10 h-10 rounded-full flex items-center justify-center transition shadow-md border border-slate-200">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+            
+            <div class="p-5 border-b bg-white flex items-center gap-3">
+                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-800">슬기로운 생활 분석 요약</h3>
+                    <p class="text-xs text-slate-500">교육과정 상세 인포그래픽 (04.jpg)</p>
+                </div>
+            </div>
+
+            <div class="image-scroll-area">
+                <img src="04.jpg" alt="슬기로운 생활 인포그래픽" class="infographic-img" onerror="this.src='https://via.placeholder.com/800x600?text=04.jpg+로드+실패'">
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t flex justify-center">
+                <button onclick="closeModal()" class="px-8 py-2 bg-slate-800 text-white rounded-full font-medium hover:bg-slate-700 transition">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="gradient-bg text-white py-12 px-6 text-center shadow-lg">
+        <h1 class="text-3xl md:text-4xl font-bold mb-3">2022 개정 통합교과 브리핑</h1>
+        <p class="text-base md:text-lg opacity-90 max-w-xl mx-auto">
+            학생 맞춤형 교육과정: 지금-여기-우리 삶을 위한 배움
+        </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-10">
+        <!-- Subject Tabs Section -->
+        <section class="mb-16 bg-slate-100 rounded-3xl p-6 md:p-8 shadow-inner">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">교과별 특성 상세보기</h2>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button onclick="showTab('bareun')" id="btn-bareun" class="tab-btn active active-blue px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2">
+                    <i class="fas fa-heart text-blue-500"></i> 바른 생활
+                </button>
+                <button onclick="showTab('seulgi')" id="btn-seulgi" class="tab-btn px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 text-slate-500 bg-slate-200">
+                    <i class="fas fa-search text-emerald-500"></i> 슬기로운 생활
+                </button>
+                <button onclick="showTab('jeulgeo')" id="btn-jeulgeo" class="tab-btn px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2 text-slate-500 bg-slate-200">
+                    <i class="fas fa-palette text-pink-500"></i> 즐거운 생활
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div id="tab-content">
+                <!-- 바른 생활 -->
+                <div id="content-bareun" class="tab-pane">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-blue-500">
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">바른 생활 (실천 경험 중심)</h3>
+                        <p class="text-slate-600">공동체 구성원으로서 삶을 성찰하고 구체적인 상황 속에서 바른 삶을 실천하도록 돕습니다.</p>
+                    </div>
+                </div>
+
+                <!-- 슬기로운 생활 -->
+                <div id="content-seulgi" class="tab-pane hidden">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border-l-8 border-emerald-500">
+                        <div class="flex flex-col md:flex-row gap-8 items-start">
+                            <div class="flex-1">
+                                <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">탐구 경험 중심</span>
+                                <h3 class="text-2xl font-bold mb-4 text-slate-800">슬기로운 생활</h3>
+                                <p class="text-slate-600 leading-relaxed mb-8">
+                                    주변의 모습, 변화, 상호관계에 지속적으로 관심을 갖고 탐구하여 세상을 이해하는 힘을 기르는 교과입니다.
+                                </p>
+                                
+                                <!-- Infographic View Button -->
+                                <div class="bg-slate-50 p-6 rounded-2xl border border-dashed border-slate-300">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-emerald-500 text-white rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i class="fas fa-lightbulb text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800">한눈에 보는 슬기로운 생활</h4>
+                                            <p class="text-sm text-slate-500">성격, 목표, 핵심 영역을 요약한 이미지를 확인하세요.</p>
+                                        </div>
+                                    </div>
+                                    <button onclick="openModal()" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95">
+                                        <i class="fas fa-expand"></i> 인포그래픽 보기
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex w-1/3 justify-center">
+                                <i class="fas fa-microscope text-emerald-100 text-9xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 즐거운 생활 -->
+                <div id="content-jeulgeo" class="tab-pane hidden">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-pink-500">
+                        <h3 class="text-xl font-bold mb-3 text-slate-800">즐거운 생활 (놀이·표현 중심)</h3>
+                        <p class="text-slate-600">자유로운 놀이와 표현을 통해 삶의 즐거움을 느끼고 건강하게 성장하는 교과입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t py-8 text-center text-slate-400 text-xs">
+        <p>2022 개정 교육과정 기반 통합교과 가이드</p>
+    </footer>
+
+    <script>
+        function openModal() {
+            document.getElementById('infographic-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('infographic-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`content-${id}`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active', 'active-blue', 'active-emerald', 'active-pink');
+                b.classList.add('text-slate-500', 'bg-slate-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-${id}`);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('text-slate-500', 'bg-slate-200');
+            
+            if(id === 'bareun') activeBtn.classList.add('active-blue');
+            if(id === 'seulgi') activeBtn.classList.add('active-emerald');
+            if(id === 'jeulgeo') activeBtn.classList.add('active-pink');
+        }
+
+        window.onkeydown = function(e) {
+            if (e.key === "Escape") closeModal();
+        };
+    </script>
+</body>
+</html>
