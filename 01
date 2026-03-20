@@ -88,6 +88,7 @@
     <!-- Navigation Bar -->
     <nav class="flex justify-between items-center">
         <div class="flex items-center gap-4">
+            <!-- 홈 버튼: ../index.html 연결 -->
             <a href="../index.html" class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold transition">
                 <i class="fas fa-home"></i> 홈
             </a>
@@ -102,10 +103,12 @@
     <!-- Modal for Infographic -->
     <div id="infographic-modal" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()">
+            <!-- Close Button -->
             <button onclick="closeModal()" class="absolute top-4 right-4 z-50 bg-white/90 hover:bg-white text-slate-800 w-10 h-10 rounded-full flex items-center justify-center transition shadow-md border border-slate-200">
                 <i class="fas fa-times text-lg"></i>
             </button>
             
+            <!-- Modal Header -->
             <div class="p-5 border-b bg-white flex items-center gap-3">
                 <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600">
                     <i class="fas fa-image"></i>
@@ -116,10 +119,13 @@
                 </div>
             </div>
 
+            <!-- Image Viewport -->
             <div class="image-scroll-area">
+                <!-- 업로드된 파일명 04.jpg를 사용하여 팝업창에 표시 -->
                 <img src="04.jpg" alt="슬기로운 생활 인포그래픽" class="infographic-img" onerror="this.src='https://via.placeholder.com/800x600?text=04.jpg+로드+실패'">
             </div>
 
+            <!-- Modal Footer -->
             <div class="p-4 bg-slate-50 border-t flex justify-center">
                 <button onclick="closeModal()" class="px-8 py-2 bg-slate-800 text-white rounded-full font-medium hover:bg-slate-700 transition">
                     닫기
@@ -163,6 +169,9 @@
                     <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-blue-500">
                         <h3 class="text-xl font-bold mb-3 text-slate-800">바른 생활 (실천 경험 중심)</h3>
                         <p class="text-slate-600">공동체 구성원으로서 삶을 성찰하고 구체적인 상황 속에서 바른 삶을 실천하도록 돕습니다.</p>
+                        <div class="mt-4 p-4 bg-blue-50 rounded-lg text-sm text-blue-700">
+                            <i class="fas fa-info-circle mr-1"></i> 주요 역량: 자기 관리, 협력적 소통, 공동체 역량
+                        </div>
                     </div>
                 </div>
 
@@ -189,7 +198,7 @@
                                         </div>
                                     </div>
                                     <button onclick="openModal()" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-lg active:scale-95">
-                                        <i class="fas fa-expand"></i> 인포그래픽 보기
+                                        <i class="fas fa-expand"></i> 인포그래픽 보기 (04.jpg)
                                     </button>
                                 </div>
                             </div>
@@ -205,6 +214,51 @@
                     <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-pink-500">
                         <h3 class="text-xl font-bold mb-3 text-slate-800">즐거운 생활 (놀이·표현 중심)</h3>
                         <p class="text-slate-600">자유로운 놀이와 표현을 통해 삶의 즐거움을 느끼고 건강하게 성장하는 교과입니다.</p>
+                        <div class="mt-4 p-4 bg-pink-50 rounded-lg text-sm text-pink-700">
+                            <i class="fas fa-music mr-1"></i> 특징: 감성 역량, 창의적 사고 역량 함양
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Briefing Summary (From PDF Content) -->
+        <section class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2 text-indigo-600">
+                    <i class="fas fa-bullseye"></i> 개정 교육과정 지향점
+                </h3>
+                <ul class="space-y-3 text-sm text-slate-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span><strong>지금-여기-우리 삶</strong>을 위한 배움</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>국가 주도에서 <strong>만들어가는 교육과정</strong>으로 전환</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>탈학문적 질문 중심의 4개 공통 영역 운영</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-lg mb-4 flex items-center gap-2 text-indigo-600">
+                    <i class="fas fa-tasks"></i> 3대 핵심 요소
+                </h3>
+                <div class="flex justify-between text-center gap-2">
+                    <div class="flex-1 p-2 bg-slate-50 rounded-lg">
+                        <div class="font-bold text-blue-600">지식·이해</div>
+                        <div class="text-[10px] text-slate-400">머리: 배움의 토대</div>
+                    </div>
+                    <div class="flex-1 p-2 bg-slate-50 rounded-lg">
+                        <div class="font-bold text-emerald-600">과정·기능</div>
+                        <div class="text-[10px] text-slate-400">손과 발: 실천적 힘</div>
+                    </div>
+                    <div class="flex-1 p-2 bg-slate-50 rounded-lg">
+                        <div class="font-bold text-orange-600">가치·태도</div>
+                        <div class="text-[10px] text-slate-400">마음: 내면의 나침반</div>
                     </div>
                 </div>
             </div>
@@ -212,29 +266,35 @@
     </main>
 
     <footer class="bg-white border-t py-8 text-center text-slate-400 text-xs">
-        <p>2022 개정 교육과정 기반 통합교과 가이드</p>
+        <p>2022 개정 교육과정 기반 통합교과 가이드 | 이미지 소스: 04.jpg</p>
     </footer>
 
     <script>
+        // 모달 제어 함수
         function openModal() {
             document.getElementById('infographic-modal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden'; // 스크롤 방지
         }
 
         function closeModal() {
             document.getElementById('infographic-modal').style.display = 'none';
-            document.body.style.overflow = 'auto';
+            document.body.style.overflow = 'auto'; // 스크롤 복구
         }
 
+        // 탭 전환 함수
         function showTab(id) {
+            // 모든 콘텐츠 숨기기
             document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+            // 선택된 콘텐츠 표시
             document.getElementById(`content-${id}`).classList.remove('hidden');
 
+            // 모든 버튼 스타일 초기화
             document.querySelectorAll('.tab-btn').forEach(b => {
                 b.classList.remove('active', 'active-blue', 'active-emerald', 'active-pink');
                 b.classList.add('text-slate-500', 'bg-slate-200');
             });
 
+            // 활성 버튼 스타일 적용
             const activeBtn = document.getElementById(`btn-${id}`);
             activeBtn.classList.add('active');
             activeBtn.classList.remove('text-slate-500', 'bg-slate-200');
@@ -244,6 +304,7 @@
             if(id === 'jeulgeo') activeBtn.classList.add('active-pink');
         }
 
+        // ESC 키로 모달 닫기
         window.onkeydown = function(e) {
             if (e.key === "Escape") closeModal();
         };
