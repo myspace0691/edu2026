@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미래를 만드는 인공지능 기초</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // 초기 테마 설정 스크립트 (플래시 방지)
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .think-button {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .think-button:active {
+            transform: scale(0.95);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card py-4">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-extrabold gradient-text">AI CLASS</div>
+            
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">홈</a>
+                    <a href="#curriculum" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">커리큘럼</a>
+                    <a href="#rules" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">약속</a>
+                    <a href="#links" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">학급 안내</a>
+                </div>
+                
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="p-2 w-10 h-10 rounded-xl bg-slate-200/50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-300 hover:ring-2 hover:ring-indigo-400 transition-all">
+                    <i id="theme-toggle-dark-icon" class="fas fa-moon hidden"></i>
+                    <i id="theme-toggle-light-icon" class="fas fa-sun hidden"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="inline-block px-4 py-1.5 mb-6 text-sm font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 uppercase bg-indigo-100 dark:bg-indigo-900/30 rounded-full">
+                2024학년도 정보 수업
+            </span>
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-8 leading-tight">
+                미래를 만드는 <br>
+                <span class="gradient-text">인공지능 기초</span>
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                단순한 코딩을 넘어, AI라는 도구로 여러분의 상상을 현실로 만듭니다.<br>
+                우리는 이번 학기, 세상을 바꾸는 '미래 설계자'가 될 것입니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#curriculum" class="px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 transition">
+                    수업 시작하기
+                </a>
+                <button onclick="toggleThink()" class="think-button px-8 py-3 bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 font-bold rounded-xl border border-amber-200 dark:border-amber-800/30 shadow-sm hover:bg-amber-200 dark:hover:bg-amber-900/40 transition flex items-center gap-2">
+                    <i class="fas fa-lightbulb"></i> 생각해보기
+                </button>
+            </div>
+
+            <!-- Thinking Message -->
+            <div id="think-box" class="hidden mt-8 max-w-2xl mx-auto p-6 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/40 rounded-2xl text-left animate-fade-in">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+                    <h4 class="font-bold text-amber-800 dark:text-amber-300 underline decoration-amber-300 dark:decoration-amber-700 underline-offset-4">오늘의 질문:</h4>
+                </div>
+                <p class="text-amber-700 dark:text-amber-400 leading-relaxed">
+                    인공지능이 인간의 감정을 이해하게 된다면, 우리 사회에는 어떤 변화가 생길까요? 
+                    단순한 기술적 발전 외에 <strong>윤리적</strong>으로 어떤 고민이 필요할지 수업 시간에 함께 이야기해 봅시다!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section id="curriculum" class="py-20 bg-white dark:bg-slate-900/50 transition-colors">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-16 dark:text-white">우리가 배울 내용</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="step-card p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                    <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/40 rounded-2xl flex items-center justify-center mb-6 text-indigo-600 dark:text-indigo-400">
+                        <i class="fas fa-brain text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">AI 원리 이해</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">머신러닝의 기초 개념을 배우고 AI가 어떻게 학습하는지 탐구합니다.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="step-card p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-2xl flex items-center justify-center mb-6 text-purple-600 dark:text-purple-400">
+                        <i class="fas fa-magic text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">생성형 AI 실습</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">ChatGPT, 이미지 생성 도구를 활용해 창의적인 콘텐츠를 제작합니다.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="step-card p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-2xl flex items-center justify-center mb-6 text-blue-600 dark:text-blue-400">
+                        <i class="fas fa-cube text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">3D & 모델링</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">AI 디자인과 3D 프린팅 기술을 결합해 아이디어를 실체화합니다.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="step-card p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700/50">
+                    <div class="w-12 h-12 bg-pink-100 dark:bg-pink-900/40 rounded-2xl flex items-center justify-center mb-6 text-pink-600 dark:text-pink-400">
+                        <i class="fas fa-rocket text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 dark:text-white">미래 프로젝트</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">우리 주변의 문제를 AI로 해결하는 최종 프로젝트를 수행합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto glass-card p-10 md:p-16 rounded-[40px] shadow-xl">
+            <h2 class="text-3xl font-bold text-center mb-12 dark:text-white">즐거운 수업을 위한 세 가지 약속</h2>
+            <div class="space-y-8">
+                <div class="flex items-start gap-6">
+                    <div class="bg-indigo-600 text-white w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center font-bold">1</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1 dark:text-indigo-300">질문은 성장의 시작입니다</h4>
+                        <p class="text-slate-600 dark:text-slate-400">"왜?"라는 질문에 정답은 없습니다. 여러분의 호기심을 마음껏 표현하세요.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6">
+                    <div class="bg-indigo-600 text-white w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center font-bold">2</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1 dark:text-indigo-300">실패는 가장 소중한 데이터입니다</h4>
+                        <p class="text-slate-600 dark:text-slate-400">코드가 실행되지 않아도 괜찮습니다. 오류를 수정하며 우리는 더 똑똑해집니다.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-6">
+                    <div class="bg-indigo-600 text-white w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center font-bold">3</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1 dark:text-indigo-300">AI를 바르게 사용합니다</h4>
+                        <p class="text-slate-600 dark:text-slate-400">AI는 훌륭한 도구입니다. 결과물에 여러분의 진심과 윤리적 고민을 담아주세요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Links & Info Section -->
+    <section id="links" class="py-20 bg-slate-900 text-white dark:bg-slate-950 transition-colors">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4 tracking-tight">학급 안내 및 필수 링크</h2>
+                <p class="text-slate-400">수업에 필요한 모든 자원을 이곳에서 확인하세요.</p>
+            </div>
+
+            <!-- Quick Link Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <a href="#" class="p-8 bg-slate-800 rounded-3xl hover:bg-indigo-600 transition group border border-slate-700">
+                    <div class="w-14 h-14 bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 transition">
+                        <i class="fas fa-folder-open text-2xl text-indigo-400 group-hover:text-white"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-2">공용 자료실</h5>
+                    <p class="text-slate-400 text-sm group-hover:text-indigo-100">강의안, 활동지, 참고 데이터를 다운로드합니다.</p>
+                </a>
+                <a href="#" class="p-8 bg-slate-800 rounded-3xl hover:bg-indigo-600 transition group border border-slate-700">
+                    <div class="w-14 h-14 bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 transition">
+                        <i class="fas fa-cloud-upload-alt text-2xl text-indigo-400 group-hover:text-white"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-2">온라인 제출함</h5>
+                    <p class="text-slate-400 text-sm group-hover:text-indigo-100">수행평가 및 주차별 실습 과제를 제출합니다.</p>
+                </a>
+                <a href="#" class="p-8 bg-slate-800 rounded-3xl hover:bg-indigo-600 transition group border border-slate-700">
+                    <div class="w-14 h-14 bg-slate-700 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-500 transition">
+                        <i class="fas fa-external-link-alt text-2xl text-indigo-400 group-hover:text-white"></i>
+                    </div>
+                    <h5 class="text-xl font-bold mb-2">AI 도구 모음</h5>
+                    <p class="text-slate-400 text-sm group-hover:text-indigo-100 text-opacity-60">ChatGPT, Canva 등 수업에 사용하는 외부 링크 모음입니다.</p>
+                </a>
+            </div>
+
+            <!-- Class Schedule/Notice Table -->
+            <div class="bg-slate-800 rounded-[32px] overflow-hidden border border-slate-700">
+                <div class="p-8 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+                    <h3 class="text-xl font-bold flex items-center gap-3">
+                        <i class="fas fa-calendar-check text-indigo-400"></i>
+                        반별 수업 정보 및 공지
+                    </h3>
+                    <span class="text-xs bg-indigo-600/20 text-indigo-400 px-3 py-1 rounded-full font-semibold border border-indigo-600/30">실시간 업데이트</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900/50 text-slate-400 text-sm uppercase tracking-wider">
+                                <th class="px-8 py-4 font-semibold">학급</th>
+                                <th class="px-8 py-4 font-semibold">수업 요일/교시</th>
+                                <th class="px-8 py-4 font-semibold">이번 주 주요 공지</th>
+                                <th class="px-8 py-4 font-semibold text-right">플랫폼</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-700">
+                            <tr class="hover:bg-slate-700/30 transition">
+                                <td class="px-8 py-5 font-bold">1-1</td>
+                                <td class="px-8 py-5 text-slate-300">월요일 3-4교시</td>
+                                <td class="px-8 py-5 text-slate-300">준비물: 개인 이어폰 (영상 편집 실습)</td>
+                                <td class="px-8 py-5 text-right"><span class="text-xs bg-slate-700 px-2 py-1 rounded">구글 클래스룸</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/30 transition">
+                                <td class="px-8 py-5 font-bold">1-2</td>
+                                <td class="px-8 py-5 text-slate-300">수요일 1-2교시</td>
+                                <td class="px-8 py-5 text-indigo-400 font-semibold">이번 주 프로젝트 기획안 마감</td>
+                                <td class="px-8 py-5 text-right"><span class="text-xs bg-slate-700 px-2 py-1 rounded">MS 팀즈</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-700/30 transition">
+                                <td class="px-8 py-5 font-bold">1-3</td>
+                                <td class="px-8 py-5 text-slate-300">목요일 5-6교시</td>
+                                <td class="px-8 py-5 text-slate-300">지난주 미제출자 보충 학습 실시</td>
+                                <td class="px-8 py-5 text-right"><span class="text-xs bg-slate-700 px-2 py-1 rounded">구글 클래스룸</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-slate-950 text-center border-t border-slate-900">
+        <p class="text-slate-500 text-sm mb-2">&copy; 2024 정보 교실 - 미래를 만드는 인공지능 기초</p>
+        <p class="text-slate-600 text-xs uppercase tracking-widest font-medium">Empowering Future Creators with AI</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Toggle Thinking Box
+        function toggleThink() {
+            const thinkBox = document.getElementById('think-box');
+            thinkBox.classList.toggle('hidden');
+            if (!thinkBox.classList.contains('hidden')) {
+                thinkBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 2. Theme Toggle Logic
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // 초기 아이콘 설정
+        if (document.documentElement.classList.contains('dark')) {
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        themeToggleBtn.addEventListener('click', function() {
+            // 아이콘 전환
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            // 테마 전환 및 저장
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
